@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>USER CRUD</title>
+</head>
+<body>
+    <div class="m-3">
+        <a class="mb-2" href="/">Add User</a>
+        <h1>All USER</h1>
+        <hr>
+        <% if(users.length >0){%>
+        <div class="d-flex">
+            <%users.forEach((user)=>{%>
+            <div class="card shadow d-flex p-2 mx-2" style="width: 200px; height: 300px;">
+                <div class="card" style="width: 180px;height: 70%;overflow: hidden;">
+                    <img src="<%=user.image%>" style="width: 100%;height: 100%;">
+                </div>
+                <div style="height: 30%;">
+                    <span><%=user.name%></span>
+                    <span><%=user.email%></span>
+                    <div>
+                        <a class="" href="/edit/<%=user._id%>">edit</a>
+                        <a href="/delete/<%=user._id%>">delete</a>
+                    </div>
+                </div>
+            </div>
+
+        <%})%>
+        <%}else{%>
+            <div>
+                <span>
+                    no user yet
+                </span>
+            </div>
+            <%}%>
+        </div>
+    </div>
+</body>
+</html>
